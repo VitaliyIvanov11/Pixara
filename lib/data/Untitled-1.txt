@@ -1,0 +1,46 @@
+# Instructions: install Python on Windows, ensure pip is available, then install the openai package.
+
+# 1) Install Python (choose one)
+# - Preferred: download from https://www.python.org/downloads/windows and run the installer.
+#   IMPORTANT: check "Add Python to PATH" on the first installer page.
+# - Alternative: use winget (Windows 10/11): winget install --id Python.Python.3
+# - Or use Chocolatey: choco install python
+
+# 2) Open a NEW PowerShell window and verify:
+# Try the python launcher first:
+py --version
+# Or:
+python --version
+
+# 3) If python exists but pip is missing:
+# - Try: python -m ensurepip --upgrade
+# - Or (if using launcher): py -m ensurepip --upgrade
+# - If you downloaded get-pip.py, run:
+#   py get-pip.py
+#   (or: python get-pip.py if python command works)
+
+# 4) Install/upgrade pip and install openai (use the same interpreter you verified above)
+# If 'python' works:
+python -m pip install --upgrade pip
+python -m pip install openai
+# If only the launcher works:
+py -m pip install --upgrade pip
+py -m pip install openai
+
+# 5) Verify the installation:
+python -c "import openai, sys; print('openai', getattr(openai, '__version__', 'unknown'), 'python', sys.version.split()[0])"
+# Or with launcher:
+py -c "import openai, sys; print('openai', getattr(openai, '__version__', 'unknown'), 'python', sys.version.split()[0])"
+
+# 6) Optional: use a virtual environment (recommended for projects)
+python -m venv .venv
+# Activate in PowerShell:
+.\.venv\Scripts\Activate.ps1
+# Then:
+pip install --upgrade pip
+pip install openai
+
+# Quick troubleshooting hints:
+# - If 'python' is not recognized, reinstall and enable "Add Python to PATH" or use the 'py' launcher.
+# - Always open a new terminal after changing PATH.
+# - Use the -m pip form to ensure pip belongs to the intended Python interpreter.
